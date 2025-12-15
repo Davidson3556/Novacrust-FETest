@@ -1,4 +1,4 @@
-# NovaCrust - Crypto Exchange Platform
+# NovaCrust - Crypto Checkout Experience
 
 A modern, user-friendly cryptocurrency exchange platform built with Next.js 16 and React 19. Convert crypto to fiat currency with a seamless multi-step flow.
 
@@ -6,6 +6,15 @@ A modern, user-friendly cryptocurrency exchange platform built with Next.js 16 a
 ![React](https://img.shields.io/badge/React-19.2-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-38B2AC)
+
+## 🔗 Demo Links
+
+- **Video Demo (Loom):** [Watch Demo](https://www.loom.com/share/a640229b637a469eaeacba3d05b4d187)
+- **GitHub Repository:** [View Code](https://github.com/Davidson3556/Novacrust-FETest)
+
+---
+
+
 
 ## ✨ Features
 
@@ -48,14 +57,15 @@ A modern, user-friendly cryptocurrency exchange platform built with Next.js 16 a
 
 ```
 ├── app/
-│   ├── crypto-exchange/     # Exchange page route
-│   │   └── page.tsx         # Main exchange orchestrator
 │   ├── globals.css          # Global styles & custom fonts
 │   ├── layout.tsx           # Root layout with fonts & Toaster
-│   └── page.tsx             # Home page (redirects to exchange)
+│   └── page.tsx             # Main crypto exchange page
 ├── components/
 │   ├── crypto/              # Exchange-specific components
 │   │   ├── exchange-form.tsx        # Main exchange form with tabs
+│   │   ├── currency-card.tsx        # Reusable currency input card
+│   │   ├── payment-method-selector.tsx  # Wallet/payment selection
+│   │   ├── coming-soon-tab.tsx      # Coming soon placeholder
 │   │   ├── recipient-details.tsx    # Bank & account selection
 │   │   ├── recipient-contact.tsx    # Email & phone input
 │   │   ├── send-confirmation.tsx    # Wallet address & details
@@ -71,30 +81,28 @@ A modern, user-friendly cryptocurrency exchange platform built with Next.js 16 a
     └── icons/               # App icons & branding
 ```
 
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
-
 - Node.js 18+
 - npm or yarn
 
 ### Installation
 
 1. **Clone the repository**
-
    ```bash
-   git clone <repository-url>
-   cd test
+   git clone https://github.com/Davidson3556/Novacrust-FETest.git
+   cd Novacrust-FETest
    ```
 
 2. **Install dependencies**
-
    ```bash
    npm install
    ```
 
 3. **Run the development server**
-
    ```bash
    npm run dev
    ```
@@ -104,6 +112,8 @@ A modern, user-friendly cryptocurrency exchange platform built with Next.js 16 a
    http://localhost:3000
    ```
 
+---
+
 ## 📜 Available Scripts
 
 | Command         | Description              |
@@ -112,6 +122,8 @@ A modern, user-friendly cryptocurrency exchange platform built with Next.js 16 a
 | `npm run build` | Build for production     |
 | `npm run start` | Start production server  |
 | `npm run lint`  | Run ESLint               |
+
+---
 
 ## 🔄 Transaction Flow
 
@@ -124,49 +136,54 @@ graph LR
 ```
 
 ### Step 1: Exchange Form
-
 - Select cryptocurrency (ETH, USDT on various networks)
 - Enter amount to exchange
 - Choose receiving currency (NGN)
 - Select payment source and destination wallet
-- View real-time conversion rates
 
 ### Step 2: Recipient Details
-
 - Select Nigerian bank from dropdown
 - Enter 10-digit account number
 - Auto-lookup account holder name
 
 ### Step 3: Recipient Contact
-
 - Enter recipient email with validation
 - Enter phone number with country code selector
-- Supports multiple African country codes
 
 ### Step 4: Send Confirmation
-
 - View generated wallet address
 - Confirm transaction details (amount, network, wallet)
 - Copy wallet address to clipboard
 
 ### Step 5: Transaction Success
-
 - View success confirmation
 - Copy transaction ID
 - Return to home for new transaction
 
+---
+
+## 💭 Assumptions & Trade-offs
+
+| Decision | Rationale |
+| -------- | --------- |
+| **Mock Data** | Used mock data for currencies and exchange rates as no backend integration was required |
+| **5-Step Flow** | Implemented the complete transaction flow to demonstrate state management across components |
+| **Component Extraction** | Extracted reusable components (`CurrencyCard`, `PaymentMethodSelector`) to demonstrate clean architecture |
+| **Sonner for Toasts** | Chose Sonner over other toast libraries for its modern design and ease of use |
+| **Tailwind CSS** | Used Tailwind for rapid development while maintaining design consistency |
+
+---
+
 ## 🎨 Design System
 
 ### Colors
-
 | Color      | Hex       | Usage                    |
 | ---------- | --------- | ------------------------ |
-| Primary    | `#013941` | Buttons, headings, links |
+| Primary    | `#013941` | Buttons, headings        |
 | Secondary  | `#4F4F4F` | Body text                |
 | Border     | `#E0E0E0` | Input borders            |
 | Background | `#F7F7F7` | Card backgrounds         |
-| Accent     | `#E5FBF2` | Success highlights       |
-| Error      | `#DC2626` | Error states             |
+| Success    | `#E5FBF2` | Success highlights       |
 
 ### Typography
 
@@ -217,8 +234,4 @@ graph LR
 
 ## 📄 License
 
-This project is private and proprietary.
-
----
-
-
+This project was created as part of a frontend assessment.
